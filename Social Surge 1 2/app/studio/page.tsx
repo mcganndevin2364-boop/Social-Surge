@@ -1,0 +1,4 @@
+import type { Metadata } from "next";
+import { StudioForm } from "./StudioForm";
+export const metadata: Metadata = { title: "AI Post Optimizer Studio", description: "Paste a social post draft and get a PostPulse performance score, rewrite, hashtags, and shareable scorecard." };
+export default function StudioPage() { return <><section className="bg-ink py-16 text-white"><div className="container-page"><span className="eyebrow border-white/15 bg-white/10 text-white/75">Studio</span><h1 className="mt-5 max-w-4xl text-5xl font-black tracking-tight sm:text-6xl">Score your next social post before you publish.</h1><p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Paste a draft, choose a network, and get a data-informed scorecard plus a stronger rewrite in seconds.</p></div></section><section className="container-page py-10 lg:py-14"><StudioForm /></section></>; }

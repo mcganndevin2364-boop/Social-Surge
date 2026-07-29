@@ -1,0 +1,16 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { SectionHeading } from "../_components/SectionHeading";
+
+export const metadata: Metadata = { title: "Features", description: "Explore PostPulse's predictive scoring, AI rewrites, image audit, shareable scorecards, and publishing intelligence." };
+const features = [
+  ["Engagement prediction", "Score drafts against hook strength, clarity, CTA, hashtags, visual fit, and platform fit — the levers that decide early distribution."],
+  ["AI rewrite engine", "Generate a stronger post for your chosen network plus repurposed versions for all seven supported social platforms."],
+  ["Vision audit", "Flag whether an image is present and guide creative toward clear focal points, better contrast, and less text clutter."],
+  ["Best-time intelligence", "Get platform-specific posting windows so your polished post meets your audience when they are ready to engage."],
+  ["Shareable scorecard", "Every analysis becomes a branded public /r/ page that teammates, clients, or followers can inspect."],
+  ["History and dashboard", "Logged-in users can track usage, view previous results, and reuse winning rewrites."],
+];
+export default function FeaturesPage() {
+  return <><section className="bg-ink py-20 text-white"><div className="container-page"><span className="eyebrow border-white/15 bg-white/10 text-white/75">Features</span><h1 className="mt-5 max-w-4xl text-5xl font-black tracking-tight sm:text-6xl">Everything you need to improve a post before it goes live.</h1><p className="mt-6 max-w-2xl text-xl leading-8 text-white/70">PostPulse is not another calendar. It is a pre-publish command center for better hooks, clearer copy, stronger calls to action, and reusable multi-platform rewrites.</p></div></section><section className="container-page py-20"><div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{features.map(([title, body], i) => <article key={title} className="card"><div className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-ink text-lg font-black text-white">{i + 1}</div><h2 className="text-2xl font-black tracking-tight">{title}</h2><p className="mt-3 leading-7 text-ink/65">{body}</p></article>)}</div></section><section className="bg-white py-20"><div className="container-page grid gap-10 lg:grid-cols-2 lg:items-center"><SectionHeading eyebrow="Workflow" title="Paste, score, rewrite, share.">A fast loop for creators, founders, and agencies that need confidence without turning social into a spreadsheet.</SectionHeading><ol className="space-y-4">{["Paste your draft and choose the destination platform.", "Attach whether a visual is planned so the score reflects creative fit.", "Review the overall score and six subscores.", "Copy the optimized rewrite or share the scorecard."].map((step) => <li key={step} className="rounded-2xl border border-ink/10 bg-paper p-5 font-bold shadow-soft">{step}</li>)}</ol></div></section><section className="container-page py-20 text-center"><h2 className="text-4xl font-black tracking-tight">Ready to run the workflow?</h2><p className="mx-auto mt-4 max-w-2xl text-lg leading-8 text-ink/65">Your first score takes less than a minute and does not require a credit card.</p><Link href="/studio" className="btn-volt mt-8">Open the Studio</Link></section></>;
+}
